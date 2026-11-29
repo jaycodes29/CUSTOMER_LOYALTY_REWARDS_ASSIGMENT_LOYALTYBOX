@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}LoyaltyBox | Rewards{% endblock %}
+{% block content %}
+<section class="hero"><div><span class="eyebrow">A LITTLE THANK-YOU IN EVERY BOX</span><h1>Every purchase brings you closer to a reward.</h1>
+<p>Create an account, enter the unique code inside your product box, and collect points.</p>
+<a class="button" href="{{ url_for('register') }}">Join the rewards club</a></div><div class="hero-card"><div class="coin">★</div><h3>Shop · Scan · Earn</h3><p>Turn your purchases into points and points into rewards.</p></div></section>
+<h2>Explore rewards</h2><div class="cards">{% for r in rewards %}<article class="card"><span class="tag">{{ r.points_cost }} points</span><h3>{{ r.name }}</h3><p>{{ r.description }}</p></article>{% else %}<p>No rewards available yet.</p>{% endfor %}</div>
+{% endblock %}
